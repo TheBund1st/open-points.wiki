@@ -21,5 +21,5 @@
 * 积分交易
 
 ### 相关视图
-[[/plantuml/build/points-issuing.png|alt=积分发放服务]]
+[[/plantuml/build/points-issuing.png|width=300px|alt=积分发放服务]]
 
