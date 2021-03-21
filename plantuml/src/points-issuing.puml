@@ -1,0 +1,32 @@
+@startuml points-issuing
+
+!includeurl ../lib/Archimate.puml
+!includeurl ./building-blocks/legends.puml
+
+Business_Actor(customer, '客户')
+Business_Actor(points_issuer, '积分发放方')
+
+Business_Contract(points_issuing_contract, '某个以积分获取为权益的协议')
+
+points_issuing_contract -left-> customer: 积分获取方为...
+points_issuing_contract -right-> points_issuer: 积分发放方为...
+
+Boundary(points_operation_domain, '积分运行域') {
+
+    Business_Service(points_issuing_service, '积分获取服务')
+    Business_Object(points_issuing_policy, '积分发放规则')
+    Business_Object(points_transaction, '积分交易')
+    Business_Object(points_account, '积分账户')
+
+    Rel_Serving_Up(points_issuing_service, points_issuing_contract, '提供积分发放的履约服务')
+
+    points_issuing_service .left.> points_issuing_policy: 依赖
+    points_issuing_service .right.> points_transaction: 产生
+    points_transaction --> points_account: 2-n个参与账户
+
+}
+
+'layout tweak'
+
+$legends()
+@enduml

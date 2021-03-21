@@ -1,0 +1,35 @@
+@startuml
+
+sprite $constraint jar:archimate/motivation-constraint
+sprite $bActor jar:archimate/business-actor
+sprite $bContract jar:archimate/business-contract
+sprite $bService jar:archimate/business-service
+sprite $bProcess jar:archimate/business-process
+sprite $bObject jar:archimate/business-object
+sprite $aInterface jar:archimate/application-interface
+sprite $aService jar:archimate/application-service
+sprite $aComponent jar:archimate/application-component
+
+!procedure $legends($direction='right')
+    legend $direction
+        Legends:
+        ====
+        <$constraint> :constraint
+        ====
+        <$bActor> :actor
+        ====
+        <$bContract> :business contract
+        ====
+        <$bService> :business service
+        ====
+        <$bProcess> :business process
+        ====
+        <$bObject> :business object
+        ====
+        <$aInterface> : application interface (UI or API)
+        ====
+        <$aComponent> : application component
+    endlegend
+!endprocedure
+
+@enduml
